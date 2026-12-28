@@ -394,4 +394,4 @@ Review the plan before confirming. Terraform destroy deletes the resources it ma
 - **GitHub deployment fails at kubectl:** verify the EKS cluster name/region and that the role has an EKS access entry.
 
 ## Project 2 Status: Complete
-
+Jenkins CI/CD practice - Feature branch setup.
