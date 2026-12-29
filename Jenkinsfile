@@ -1,30 +1,29 @@
-
 pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Checking out Axis Bank DevOps project'
-                checkout scm
-            }
-        }
-
         stage('Python Version') {
             steps {
                 sh 'python3 --version'
             }
         }
 
+        stage('Create Virtual Environment') {
+            steps {
+                sh 'python3 -m venv .venv'
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
-                sh 'python3 -m pip install -r requirements.txt'
+                sh './.venv/bin/python -m pip install --upgrade pip'
+                sh './.venv/bin/python -m pip install -r requirements.txt'
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh 'python3 -m pytest -v'
+                sh './.venv/bin/python -m pytest -v'
             }
         }
 
