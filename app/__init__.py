@@ -3,11 +3,16 @@ from datetime import timedelta
 
 from flask import Flask, jsonify
 
+from prometheus_flask_exporter import PrometheusMetrics
+
 from .extensions import db, jwt
 
 
 def create_app(test_config=None):
     app = Flask(__name__)
+
+    PrometheusMetrics(app)
+
     app.config.from_mapping(
         SQLALCHEMY_DATABASE_URI=os.getenv("DATABASE_URL", "sqlite:///axis_bank.db"),
         SQLALCHEMY_TRACK_MODIFICATIONS=False,

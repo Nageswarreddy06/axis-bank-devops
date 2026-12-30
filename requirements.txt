@@ -4,3 +4,4 @@ Flask-JWT-Extended==4.7.1
 psycopg[binary]==3.2.4
 gunicorn==23.0.0
 pytest==8.3.4
+prometheus-flask-exporter==0.23.2
