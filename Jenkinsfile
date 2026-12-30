@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -29,6 +30,24 @@ pipeline {
         stage('Run Tests') {
             steps {
                 sh './.venv/bin/python -m pytest -v'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=axis-bank-devops \
+                            -Dsonar.projectName='Axis Bank DevOps' \
+                            -Dsonar.sources=app \
+                            -Dsonar.tests=tests
+                        """
+                    }
+                }
             }
         }
 
